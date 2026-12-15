@@ -1,0 +1,5 @@
+node_modules/
+loyalty.db
+loyalty.db-shm
+loyalty.db-wal
+.env
