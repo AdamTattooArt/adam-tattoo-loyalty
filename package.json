@@ -1,0 +1,1 @@
+{"dependencies":{"express":"^4.21.2","qrcode":"^1.5.4"},"description":"Client loyalty-card web app (PWA) + admin for Adam Tattoo Art, Peterborough","engines":{"node":">=22.5"},"main":"server.js","name":"adam-tattoo-art-loyalty","scripts":{"poster":"node make-poster.js","start":"node server.js"},"version":"1.0.0"}
