@@ -1,0 +1,14 @@
+{
+  "name": "Adam Tattoo Art Admin",
+  "short_name": "ATA Admin",
+  "description": "Admin for the Adam Tattoo Art loyalty card — stamp sessions, redeem vouchers.",
+  "start_url": "/admin",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#0d0d0f",
+  "theme_color": "#0d0d0f",
+  "icons": [
+    { "src": "/icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "/icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" }
+  ]
+}
