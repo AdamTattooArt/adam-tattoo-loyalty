@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0d0d0f">
+<title>Adam Tattoo Art — Loyalty Card</title>
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="apple-touch-icon" href="/icons/icon-192.png">
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<header class="top">
+  <div class="logo">ADAM TATTOO ART</div>
+  <div class="sub">Peterborough · Loyalty Card</div>
+</header>
+
+<main id="app">
+  <!-- AUTH -->
+  <section id="auth" class="card hidden">
+    <div class="tabs">
+      <button id="tab-login" class="tab active">Log in</button>
+      <button id="tab-register" class="tab">Get my card</button>
+    </div>
+    <form id="login-form">
+      <label>Mobile number<input name="phone" type="tel" autocomplete="tel" required placeholder="07xxx xxxxxx"></label>
+      <label>4-digit PIN<input name="pin" type="password" inputmode="numeric" pattern="[0-9]{4}" maxlength="4" required placeholder="••••"></label>
+      <button class="btn" type="submit">Log in</button>
+    </form>
+    <form id="register-form" class="hidden">
+      <label>Your name<input name="name" type="text" autocomplete="name" required placeholder="Full name"></label>
+      <label>Mobile number<input name="phone" type="tel" autocomplete="tel" required placeholder="07xxx xxxxxx"></label>
+      <label>Choose a 4-digit PIN<input name="pin" type="password" inputmode="numeric" pattern="[0-9]{4}" maxlength="4" required placeholder="••••"></label>
+      <button class="btn" type="submit">Create my loyalty card</button>
+      <p class="hint">Free to join. Show your card in the studio after each tattoo to collect stamps.</p>
+    </form>
+    <p id="auth-error" class="error"></p>
+  </section>
+
+  <!-- CARD -->
+  <section id="card-view" class="hidden">
+    <div class="loyalty-card">
+      <div class="lc-head">
+        <div>
+          <div class="lc-name" id="c-name"></div>
+          <div class="lc-since" id="c-since"></div>
+        </div>
+        <div class="lc-code" id="c-code"></div>
+      </div>
+      <div id="voucher-banner"></div>
+      <div id="tiers"></div>
+      <div class="qr-box">
+        <img id="c-qr" alt="Your member QR code">
+        <p>Show this code in the studio to collect your stamp</p>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>Your sessions</h2>
+      <ul id="history" class="history"></ul>
+      <p id="no-history" class="hint hidden">No sessions yet — your first stamp is waiting.</p>
+    </div>
+
+    <button id="logout" class="btn ghost">Log out</button>
+  </section>
+
+  <!-- MY WORK (portfolio, visible to everyone) -->
+  <section class="card" id="work-section">
+    <h2>My Work</h2>
+    <div id="work-filters" class="filters hidden"></div>
+    <div id="work-grid" class="work-grid"></div>
+    <p id="work-empty" class="hint hidden">New work coming soon — check back shortly.</p>
+  </section>
+
+  <!-- INFO -->
+  <section class="card">
+    <h2>How it works</h2>
+    <ul class="rules">
+      <li><strong>Full-day sessions:</strong> collect 3 stamps → 25% off your next tattoo.</li>
+      <li><strong>Tattoos £150+:</strong> collect 4 stamps → 20% off your next tattoo.</li>
+      <li><strong>Tattoos £100+:</strong> collect 5 stamps → 15% off your next tattoo.</li>
+      <li>Each tattoo earns one stamp in the highest tier it qualifies for. Sessions under £100 don't earn a stamp.</li>
+      <li>Your voucher gives you a discount on your next tattoo. Stamps for that tier restart after you use it.</li>
+    </ul>
+    <a class="btn" href="https://www.facebook.com/DanutMihai21" target="_blank" rel="noopener">Book / message the studio</a>
+  </section>
+
+  <section class="card">
+    <h2>Aftercare basics</h2>
+    <ul class="rules">
+      <li>Keep the second-skin film on as advised by your artist (usually 3–5 days).</li>
+      <li>Wash gently with lukewarm water and mild soap, pat dry — never scrub.</li>
+      <li>Moisturise thinly 2–3 times a day once the film is off.</li>
+      <li>No swimming, sauna, sunbathing or scratching while it heals (2–3 weeks).</li>
+      <li>Any worries? Message the studio — we're happy to help.</li>
+    </ul>
+  </section>
+
+  <p class="foot">Adam Tattoo Art · Peterborough · Mon–Fri 11:00–17:00</p>
+</main>
+
+<!-- Lightbox -->
+<div id="lightbox" class="lightbox hidden" role="dialog" aria-label="Tattoo photo">
+  <button id="lb-close" class="lb-close" aria-label="Close">✕</button>
+  <img id="lb-img" alt="">
+  <div class="lb-caption">
+    <div id="lb-title" class="lb-title"></div>
+    <div id="lb-style" class="lb-style"></div>
+    <p id="lb-desc" class="lb-desc"></p>
+  </div>
+</div>
+
+<script src="/app.js"></script>
+</body>
+</html>

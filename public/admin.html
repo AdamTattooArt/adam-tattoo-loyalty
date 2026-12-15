@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0d0d0f">
+<title>Adam Tattoo Art — Admin</title>
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<header class="top"><div class="logo">STUDIO ADMIN</div><div class="sub">Adam Tattoo Art · Loyalty</div></header>
+<main>
+  <section id="login-box" class="card">
+    <h2>Admin login</h2>
+    <form id="admin-login">
+      <label>Admin password<input name="password" type="password" required></label>
+      <button class="btn" type="submit">Log in</button>
+      <p id="login-error" class="error"></p>
+    </form>
+  </section>
+
+  <section id="admin-view" class="hidden">
+    <div class="card"><h2>Overview</h2><div class="stats" id="stats"></div></div>
+
+    <div class="card">
+      <h2>Find a client</h2>
+      <input id="search" type="search" placeholder="Name, phone or member code (e.g. ATA-XXXXXX)">
+      <div id="clients" style="margin-top:14px"></div>
+    </div>
+
+    <div class="card">
+      <h2>Portfolio — My Work</h2>
+      <form id="portfolio-form">
+        <label>Photo<input name="photo" type="file" accept="image/*" required></label>
+        <label>Title<input name="title" type="text" required placeholder="e.g. Hannya mask, thigh"></label>
+        <label>Style / category<input name="style" type="text" list="style-suggestions" placeholder="e.g. Black &amp; Grey"></label>
+        <datalist id="style-suggestions">
+          <option value="Black &amp; Grey"></option>
+          <option value="Fine Line"></option>
+          <option value="Japanese"></option>
+          <option value="Realism"></option>
+          <option value="Cover-up"></option>
+          <option value="Colour"></option>
+        </datalist>
+        <label>Description (optional)<textarea name="description" rows="2" placeholder="Short note about this piece"></textarea></label>
+        <button class="btn" type="submit">Add to My Work</button>
+        <p class="hint" id="portfolio-msg"></p>
+      </form>
+      <div id="portfolio-list" style="margin-top:14px"></div>
+    </div>
+
+    <div class="card">
+      <h2>Settings — stamps &amp; discounts</h2>
+      <div id="tier-settings"></div>
+      <button class="btn" id="save-settings">Save settings</button>
+      <p class="hint" id="settings-msg"></p>
+      <hr style="border-color:var(--border);margin:16px 0">
+      <button class="btn red" id="delete-demo">Delete DEMO data</button>
+      <p class="hint">Removes the demo client and its sessions. Do this before real clients join.</p>
+      <button class="btn ghost" id="admin-logout" style="margin-top:14px">Log out</button>
+    </div>
+  </section>
+</main>
+<script src="/admin.js"></script>
+</body>
+</html>
