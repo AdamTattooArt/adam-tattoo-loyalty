@@ -303,7 +303,7 @@ app.get("/api/me", requireClient, (req, res) => {
 app.get("/api/me/qr", requireClient, async (req, res) => {
   const c = db.prepare("SELECT member_code FROM clients WHERE id=?").get(req.clientId);
   if (!c) return res.status(404).json({ error: "Client not found" });
-  const dataUrl = await QRCode.toDataURL(c.member_code, { width: 320, margin: 2 });
+  const dataUrl = await QRCode.toDataURL(config.APP_URL + "/admin?code=" + encodeURIComponent(c.member_code), { width: 320, margin: 2 });
   res.json({ member_code: c.member_code, qr: dataUrl });
 });
 
