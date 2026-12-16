@@ -16,6 +16,8 @@ $("#admin-login").onsubmit = async e => {
 $("#admin-logout").onclick = async () => { await api("/api/admin/logout", { method: "POST" }); location.reload(); };
 
 async function showAdmin() {
+  const code = new URLSearchParams(location.search).get("code");
+  if (code) $("#search").value = code;
   $("#login-box").classList.add("hidden");
   $("#admin-view").classList.remove("hidden");
   await loadStats(); await loadClients(); await loadSettings(); await loadPortfolio();
